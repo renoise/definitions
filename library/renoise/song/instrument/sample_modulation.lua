@@ -139,7 +139,6 @@ renoise.SampleModulationSet = {}
 ---The type of the filter selected for the modulation set.
 ---Songs made with previous versions of Renoise may use old filter types.
 ---@see renoise.SampleModulationSet.available_filter_types
----**READ-ONLY**
 ---@field filter_type FilterTypes
 ---@field filter_type_observable renoise.Document.Observable **READ-ONLY**
 
@@ -233,7 +232,7 @@ renoise.SampleModulationDevice = {
 ---@field target renoise.SampleModulationDevice.TargetType
 ---
 ---Modulation operator: how the device applies.
----@field operator renoise.SampleModulationDevice.OperatorType **READ-ONLY**
+---@field operator renoise.SampleModulationDevice.OperatorType
 ---@field operator_observable renoise.Document.Observable **READ-ONLY**
 ---
 ---Modulation polarity:
@@ -479,7 +478,7 @@ renoise.SampleEnvelopeModulationDevice = {
 ---Range: (0.0 - 1.0)
 ---@field value number
 ---An envelope point's scaling (used in 'lines' playback mode only - 0.0 is linear).
----Range: ( - 1.0 - 1.0)
+---Range: (-1.0 - 1.0)
 ---@field scaling number
 
 ---### functions
@@ -510,7 +509,7 @@ function renoise.SampleEnvelopeModulationDevice:has_point_at(time) end
 
 ---@param time integer Range: (1 - envelope.length)
 ---@param value number Range: (0.0 - 1.0)
----@param scaling number? Range: ( - 1.0 - 1.0)
+---@param scaling number? Range: (-1.0 - 1.0)
 ---Add a new point value (or replace any existing value) at time.
 function renoise.SampleEnvelopeModulationDevice:add_point_at(time, value, scaling) end
 
@@ -550,7 +549,7 @@ renoise.SampleStepperModulationDevice = {
 ---@field play_mode_observable renoise.Document.Observable
 ---
 ---Step size. -1 is the same as choosing RANDOM
----Range: ( - 1 - 16)
+---Range: (-1 - 16)
 ---@field play_step integer
 ---@field play_step_observable renoise.Document.Observable
 ---
@@ -575,7 +574,7 @@ renoise.SampleStepperModulationDevice = {
 ---Range: (0.0 - 1.0)
 ---@field value number
 ---An envelope point's scaling (used in 'lines' playback mode only - 0.0 is linear).
----Range: ( - 1.0 - 1.0)
+---Range: (-1.0 - 1.0)
 ---@field scaling number
 
 ---### functions
@@ -639,12 +638,12 @@ renoise.SampleLfoModulationDevice = {
 ---@field mode renoise.SampleLfoModulationDevice.Mode
 ---
 ---Range: (0 - 360)
----@field phase renoise.DeviceParameter
---
+---@field dephase renoise.DeviceParameter
+---
 ---Range: (0 - 1)
 ---@field frequency renoise.DeviceParameter
 ---
 ---Range: (0 - 1)
----@field amount renoise.DeviceParameter
+---@field amplitude renoise.DeviceParameter
 ---
 ---@field delay renoise.DeviceParameter
