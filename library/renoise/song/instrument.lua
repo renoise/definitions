@@ -226,6 +226,9 @@ function renoise.Instrument:phrase_mapping(index) end
 function renoise.Instrument:insert_sample_at(index) end
 
 ---Delete an existing sample.
+---Deleting the master sample of a sliced sample also deletes all its slice aliases,
+---because sample lists of sliced samples can not be modified: only their slices
+---(the 'slice_markers') can be edited.
 ---@param index integer
 function renoise.Instrument:delete_sample_at(index) end
 

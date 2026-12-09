@@ -156,6 +156,11 @@ error("Do not try to execute this file. It's just a type definition file.")
 ---can no longer handle drag events, even when you pass back the event in the handler,
 ---so only enable it when you want to completely override mouse drag behavior of
 ---*all* your content views.
+---
+---NB: Pressing or releasing a keyboard modifier while the cursor hovers the layout also
+---generates a "move" (or "drag") event with an unchanged "position" and "button_flags",
+---so handlers can react on modifier changes. Filter out such events by comparing their
+---position to the last event's position, if you only care about "real" cursor movements.
 ---@alias MouseEventTypes (MouseEventType[])
 
 --------------------------------------------------------------------------------
