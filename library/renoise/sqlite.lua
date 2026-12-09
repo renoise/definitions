@@ -142,8 +142,10 @@ function renoise.SQLite.open(filename, flags) end
 ---If an INSERT occurs within a trigger, then the rowid of the inserted
 ---row is returned as long as the trigger is running. Once the trigger terminates,
 ---the value returned reverts to the last value inserted before the trigger fired.
+---Values which can not be represented exactly as Lua number (above 2^53)
+---are returned as string.
 ---**READ-ONLY**
----@field last_insert_rowid integer
+---@field last_insert_rowid integer|string
 local SQLiteDatabase = {}
 
 --- Closes a database. All SQL statements prepared using `db:prepare()` should
@@ -304,8 +306,10 @@ function SQLiteDatabase:urows(sql) end
 ---
 ---rowid of the most recent INSERT into the database corresponding
 ---to this statement.
+---Values which can not be represented exactly as Lua number (above 2^53)
+---are returned as string.
 ---**READ-ONLY**
----@field last_insert_rowid integer
+---@field last_insert_rowid integer|string
 ---
 ---A table with the names and types of all columns in the current
 ---result set of the statement.
@@ -328,19 +332,6 @@ function SQLiteDatabase:urows(sql) end
 ---by the statement.
 ---**READ-ONLY**
 ---@field types string[]
----
----A list of the names of all columns in the result set returned
----by the statement.
----**READ-ONLY**
----@field unames string[]
----A list of the types of all columns in the result set returned
----by the statement.
----**READ-ONLY**
----@field utypes string[]
----A list of the values of all columns in the current result
----row of a query.
----**READ-ONLY**
----@field uvalues SQLiteValue[]
 local SQLiteStatement = {}
 
 ---### functions
@@ -374,6 +365,7 @@ function SQLiteStatement:finalize() end
 ---Resets the statement so that it is ready to be re-executed.
 ---Any statement variables that had values bound to them using
 ---the `stmt:bind*()` functions retain their values.
+---@return renoise.SQLite.Status
 function SQLiteStatement:reset() end
 
 ---Evaluates the (next iteration of the) prepared statement.
