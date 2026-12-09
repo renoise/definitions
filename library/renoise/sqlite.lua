@@ -328,19 +328,6 @@ function SQLiteDatabase:urows(sql) end
 ---by the statement.
 ---**READ-ONLY**
 ---@field types string[]
----
----A list of the names of all columns in the result set returned
----by the statement.
----**READ-ONLY**
----@field unames string[]
----A list of the types of all columns in the result set returned
----by the statement.
----**READ-ONLY**
----@field utypes string[]
----A list of the values of all columns in the current result
----row of a query.
----**READ-ONLY**
----@field uvalues SQLiteValue[]
 local SQLiteStatement = {}
 
 ---### functions
